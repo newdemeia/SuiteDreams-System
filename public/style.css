@@ -1,0 +1,73 @@
+/* SuiteDreams — boutique hotel guest experience */
+:root{--forest:#143b32;--forest-2:#214d40;--sage:#e7eee7;--cream:#faf8f2;--paper:#fffefa;--gold:#c59b59;--ink:#20342d;--muted:#718078;--line:#dfe6dd;--error:#9b352b;--display:'Playfair Display',Georgia,serif;--body:'DM Sans',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.55}button,input,select{font:inherit}button,a,select{ -webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.12;letter-spacing:-.025em}a{color:inherit}.hotel-nav{height:82px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--paper);border-bottom:1px solid var(--line)}.hotel-brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--display);font-size:21px;line-height:1.05;white-space:nowrap}.hotel-brand>span:last-child>span{color:var(--gold)}.hotel-brand small{display:block;font:600 8px var(--body);letter-spacing:2px;color:var(--muted);margin-top:6px}.brand-mark{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--forest);font-family:var(--display);font-size:23px}.nav-links{display:flex;gap:30px}.nav-links a{text-decoration:none;font-size:13px;color:#56665d}.nav-links a:hover{color:var(--gold)}.nav-user{display:flex;align-items:center;gap:18px;font-size:13px}.nav-user form{margin:0}.btn{border:0;cursor:pointer;font-weight:600}.btn-outline{background:transparent;border:1px solid #b7c4b9;border-radius:3px;padding:9px 15px;color:var(--forest)}.btn-outline:hover{background:var(--sage)}.hotel-main{max-width:1440px;margin:auto;padding:0 clamp(20px,5vw,76px)}.hotel-hero{display:grid;grid-template-columns:.9fr 1.1fr;min-height:440px;padding:45px 0 54px;gap:35px;align-items:center}.hero-copy{padding:25px 0}.eyebrow{display:block;font:700 9px var(--body);letter-spacing:2px;color:#71816f}.eyebrow i{display:inline-block;width:19px;height:1px;background:var(--gold);vertical-align:middle;margin-right:7px}.hero-copy h1{font-size:clamp(40px,5vw,67px);margin:25px 0 18px;color:var(--forest)}.hero-copy h1 em{font-weight:500;color:#9b804f}.hero-copy p{max-width:360px;color:var(--muted);font-size:14px;line-height:1.9;margin-bottom:25px}.hero-cta{display:inline-flex;gap:28px;align-items:center;background:var(--forest);color:white;text-decoration:none;padding:14px 20px;font-size:12px}.hero-cta span{font-size:17px;color:#e2c58f}.hero-art{height:350px;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(15,37,29,.02),rgba(15,37,29,.3)),url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=85') center 55%/cover,#c9d2c7}.art-caption{position:absolute;bottom:0;left:0;right:0;padding:22px 25px;color:white;background:linear-gradient(transparent,rgba(12,32,25,.7));display:flex;flex-direction:column;gap:6px}.art-caption span{font-size:9px;letter-spacing:2px}.art-caption b{font:500 24px var(--display)}.welcome-strip{display:flex;align-items:center;gap:17px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:25px 0;margin-bottom:65px}.guest-avatar{width:52px;height:52px;border-radius:50%;background:var(--forest);color:#f5e8cb;display:grid;place-items:center;font:25px var(--display);overflow:hidden;flex:none}.guest-avatar img{width:100%;height:100%;object-fit:cover}.welcome-strip h2{font-size:25px;margin:4px 0}.welcome-strip p{font-size:12px;color:var(--muted);margin:0}.member-note{margin-left:auto;color:#66766a;font-size:12px}.member-note span{color:var(--gold);font-size:19px;margin-right:8px}.booking-section,.reservations-section{padding-bottom:72px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}.section-heading h2{font-size:clamp(29px,3vw,39px);color:var(--forest);margin:8px 0 0}.section-heading>p{max-width:285px;color:var(--muted);font-size:12px;margin:0 0 4px}.booking-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:25px;align-items:start}.room-list{display:grid;grid-template-columns:1fr;gap:16px}.room-card{display:grid;grid-template-columns:40% 1fr;min-height:180px;border:1px solid var(--line);background:var(--paper)}.room-photo{min-height:180px;position:relative;background-position:center;background-size:cover}.room-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(20,59,50,.22))}.room-photo>span{position:absolute;z-index:1;bottom:13px;left:14px;color:white;font-size:8px;letter-spacing:1.6px}.room-standard{background-image:url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80')}.room-deluxe{background-image:url('https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80')}.room-family{background-image:url('https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&fit=crop&w=800&q=80')}.room-info{padding:20px;display:grid;grid-template-columns:1fr auto;gap:9px 12px;align-content:center}.room-info h3{font-size:21px;margin-bottom:5px}.room-info p{font-size:11px;color:var(--muted);margin:0}.room-rate{text-align:right;white-space:nowrap}.room-rate strong{font-size:15px;display:block;color:var(--forest)}.room-rate small{font-size:10px;color:var(--muted)}.choose-room{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;background:transparent;border:0;border-top:1px solid var(--line);padding:11px 0 0;text-align:left;color:var(--forest);font-size:11px;font-weight:700;cursor:pointer}.choose-room span{color:var(--gold);font-size:16px}.choose-room:hover{color:#9b804f}.booking-card{background:var(--paper);border:1px solid var(--line);padding:26px;box-shadow:0 8px 30px rgba(20,59,50,.035)}.booking-card h3{font-size:27px;color:var(--forest);margin:8px 0}.form-intro{font-size:12px;color:var(--muted);margin-bottom:22px}.booking-card label{display:block;font-size:11px;font-weight:700;margin:15px 0 7px}.booking-card input,.booking-card select{width:100%;min-width:0;border:1px solid #d7e0d7;background:#fffefa;padding:11px 10px;border-radius:2px;color:var(--ink);font-size:12px}.date-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.estimate{border-top:1px solid var(--line);margin-top:22px;padding:16px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}.estimate span{font-size:10px;color:var(--muted)}.estimate strong{font:500 20px var(--display);white-space:nowrap;color:var(--forest)}.reserve-btn{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:var(--forest);color:white;padding:14px 16px;font-size:12px;font-weight:700;cursor:pointer}.reserve-btn:hover{background:var(--forest-2)}.reserve-btn:disabled{opacity:.6;cursor:wait}.reserve-btn span{font-size:18px;color:#e2c58f}.secure-note{font-size:9px;color:var(--muted);line-height:1.6;margin:13px 0 0}.booking-result{margin-top:15px;border:1px solid;padding:13px;font-size:12px}.booking-result p{margin:5px 0 0;line-height:1.6}.booking-result.success{background:#edf6ed;border-color:#b9d8b9;color:#245c39}.booking-result.error{background:#fff0ed;border-color:#eac2bb;color:var(--error)}.reservation-list{border-top:1px solid var(--line)}.reservation-row{display:flex;align-items:center;gap:18px;padding:21px 4px;border-bottom:1px solid var(--line)}.reservation-icon{height:45px;width:45px;border:1px solid var(--gold);display:grid;place-items:center;border-radius:50%;font:22px var(--display);color:var(--forest);flex:none}.reservation-main{flex:1;min-width:0}.reservation-main h3{font-size:21px;margin:5px 0}.reservation-main p{font-size:11px;color:var(--muted);margin:0}.reservation-total{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}.reservation-total strong{font-size:14px}.status-pill{display:inline-block;padding:4px 9px;background:#e7eee7;color:#315d43;border-radius:20px;font-size:9px;text-transform:capitalize}.empty-state{padding:35px 15px;text-align:center;color:var(--muted);font-size:12px}.empty-state span{display:block;color:var(--gold);font-size:24px}.empty-state strong{display:block;font:22px var(--display);color:var(--forest);margin:7px}.empty-state p{margin:0}.hotel-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:25px 0;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}.hotel-footer .hotel-brand{color:var(--ink);font-size:17px}.hotel-footer .brand-mark{width:33px;height:33px;font-size:19px}.hotel-footer p{margin:0}.hotel-footer>span{white-space:nowrap}
+/* Original login screen */
+.login{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}.login-hero{background:linear-gradient(160deg,#10242c,#1a3742);color:#f2f7f7;padding:56px;display:flex;flex-direction:column;justify-content:space-between}.brand{font-family:var(--display);font-size:1.4rem;display:flex;align-items:center;gap:10px}.brand i{width:34px;height:34px;border:2px solid var(--gold);border-radius:50% 50% 6px 6px;display:inline-block;position:relative}.brand i:after{content:"";position:absolute;left:50%;top:6px;width:2px;height:16px;background:var(--gold);transform:translateX(-50%)}.login-hero h1{font-size:clamp(2.4rem,4.5vw,3.8rem);line-height:1.05;max-width:12ch}.login-hero p{max-width:40ch;color:#b9cdd0;margin:18px 0 0}.login-hero small{color:#8aa5aa}.login-panel{display:flex;align-items:center;justify-content:center;padding:40px}.card{width:100%;max-width:380px}.card h2{font-size:1.8rem;margin-bottom:8px}.card p{color:var(--muted);margin:0 0 28px}.google-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:13px 18px;border-radius:4px;border:1px solid var(--line);background:#fff;color:#1f1f1f;font:600 1rem var(--body);text-decoration:none;cursor:pointer}.google-btn:hover{border-color:var(--forest);box-shadow:0 2px 10px #10242c18}.google-btn svg{width:20px;height:20px}.card .note{margin:18px 0 0;font-size:.85rem}.error{background:#fde8e6;color:#8a1c12;border:1px solid #f3b9b3;padding:10px 14px;border-radius:8px;margin-bottom:18px;font-size:.92rem}
+@media(max-width:900px){.nav-links{display:none}.hotel-hero{min-height:0;grid-template-columns:1fr 1fr;gap:20px}.hero-art{height:300px}.booking-layout{grid-template-columns:1fr}.room-list{grid-template-columns:repeat(2,minmax(0,1fr))}.room-card{grid-template-columns:1fr}.room-photo{height:150px}.room-info{padding:15px}.room-info h3{font-size:18px}.section-heading{align-items:start;flex-direction:column;gap:10px}.hotel-footer{flex-wrap:wrap}}
+@media(max-width:600px){.hotel-nav{height:70px;padding:0 16px}.hotel-brand{font-size:18px}.brand-mark{width:35px;height:35px}.nav-user{gap:9px;font-size:11px}.btn-outline{padding:8px 10px}.hotel-main{padding:0 17px}.hotel-hero{grid-template-columns:1fr;padding:28px 0 35px;gap:22px}.hero-copy{padding:5px 0}.hero-copy h1{font-size:43px;margin:17px 0 13px}.hero-art{height:235px}.welcome-strip{margin-bottom:42px;gap:12px;padding:18px 0}.guest-avatar{width:43px;height:43px}.welcome-strip h2{font-size:19px}.member-note{display:none}.booking-section,.reservations-section{padding-bottom:48px}.room-list{grid-template-columns:1fr}.room-card{grid-template-columns:36% 1fr;min-height:150px}.room-photo{height:auto;min-height:150px}.room-info{padding:12px;gap:8px}.room-info h3{font-size:17px}.room-info p{font-size:10px}.room-rate strong{font-size:12px}.room-rate small{font-size:9px}.booking-card{padding:20px}.reservation-row{gap:11px}.reservation-icon{width:36px;height:36px}.reservation-main h3{font-size:17px}.reservation-main p{line-height:1.6}.reservation-total strong{font-size:12px}.hotel-footer{align-items:flex-start;flex-direction:column;gap:12px}.login{grid-template-columns:1fr}.login-hero{padding:32px;gap:40px}.login-panel{padding:28px 22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+
+/* ========================================
+   SuiteDreams — Clean Luxury UI
+   Removes unwanted square box appearances
+======================================== */
+
+/* Welcome banner */
+.welcome-strip {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 28px 0 !important;
+}
+
+/* Reservations section */
+.reservations-section {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* Reservations list container */
+#reservation-list {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* Remove unwanted outer boxes from reservation messages */
+.empty-state,
+.reservation-item,
+.reservation-card {
+  box-shadow: none !important;
+}
+
+/* Keep individual reservations clean and subtle */
+.reservation-item,
+.reservation-card {
+  border-radius: 12px;
+}
+
+/* Clean section separators */
+.reservations-section,
+.booking-section {
+  outline: none !important;
+}
+
+/* Remove unnecessary square outlines around content */
+.hotel-main,
+.hotel-page {
+  box-shadow: none !important;
+}
+
+/* Keep the dark theme elegant */
+[data-theme="dark"] .welcome-strip,
+[data-theme="dark"] .reservations-section,
+[data-theme="dark"] #reservation-list {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}

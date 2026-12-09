@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#f7f5ef" />
+        <title>SuiteDreams | Welcome</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <style>
+            :root {
+                color-scheme: light;
+                --bg: #f7f5ef;
+                --surface: #ffffff;
+                --text: #202b25;
+                --muted: #737b73;
+                --accent: #244c3b;
+                --accent-hover: #183a2c;
+                --border: #e5e5dc;
+                --input: #fafaf7;
+                --shadow: 0 24px 70px rgba(34, 53, 41, 0.09);
+            }
+
+            html[data-theme="dark"] {
+                color-scheme: dark;
+                --bg: #111713;
+                --surface: #1b241e;
+                --text: #f2f3ec;
+                --muted: #a8b2a9;
+                --accent: #9dc7a8;
+                --accent-hover: #b5d8bd;
+                --border: #354139;
+                --input: #151c17;
+                --shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                background: var(--bg);
+                color: var(--text);
+                font-family: "DM Sans", sans-serif;
+                transition:
+                    background 0.25s,
+                    color 0.25s;
+            }
+
+            button,
+            a {
+                font: inherit;
+            }
+
+            a {
+                color: inherit;
+            }
+
+            .page {
+                min-height: 100vh;
+                display: grid;
+                grid-template-columns: 1.05fr 0.95fr;
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .hero {
+                position: relative;
+                min-height: 650px;
+                overflow: hidden;
+                border-radius: 24px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding: clamp(28px, 5vw, 64px);
+                color: #fff;
+                background:
+                    linear-gradient(
+                        180deg,
+                        rgba(12, 30, 21, 0.25),
+                        rgba(12, 30, 21, 0.86)
+                    ),
+                    url("https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1800&q=85")
+                        center / cover;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-size: 21px;
+                font-weight: 700;
+                letter-spacing: -0.5px;
+            }
+
+            .brand-mark {
+                width: 40px;
+                height: 40px;
+                display: grid;
+                place-items: center;
+                border: 1px solid rgba(255, 255, 255, 0.7);
+                border-radius: 50%;
+                font-family: "Playfair Display", serif;
+                font-size: 22px;
+            }
+
+            .hero-content {
+                max-width: 550px;
+            }
+
+            .eyebrow {
+                text-transform: uppercase;
+                letter-spacing: 3px;
+                font-size: 11px;
+                font-weight: 700;
+                margin-bottom: 20px;
+            }
+
+            h1,
+            h2 {
+                font-family: "Playfair Display", serif;
+                font-weight: 500;
+            }
+
+            h1 {
+                font-size: clamp(42px, 5vw, 70px);
+                line-height: 1.08;
+                letter-spacing: -1.5px;
+                margin: 0 0 22px;
+            }
+
+            .hero-content p {
+                max-width: 420px;
+                color: rgba(255, 255, 255, 0.82);
+                line-height: 1.9;
+                font-size: 15px;
+            }
+
+            .hero-footer {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                flex-wrap: wrap;
+                color: rgba(255, 255, 255, 0.75);
+                font-size: 12px;
+            }
+
+            .panel {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 60px 24px;
+            }
+
+            .theme-toggle {
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                border: 1px solid var(--border);
+                background: var(--surface);
+                color: var(--text);
+                padding: 10px 15px;
+                border-radius: 999px;
+                cursor: pointer;
+                font-size: 12px;
+                font-weight: 600;
+                transition:
+                    background 0.2s,
+                    border 0.2s;
+            }
+
+            .theme-toggle:hover {
+                border-color: var(--accent);
+            }
+
+            .login-card {
+                width: 100%;
+                max-width: 420px;
+            }
+
+            .welcome-label {
+                color: var(--accent);
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 2.5px;
+                text-transform: uppercase;
+            }
+
+            h2 {
+                font-size: clamp(34px, 4vw, 46px);
+                letter-spacing: -1px;
+                margin: 14px 0 12px;
+            }
+
+            .description {
+                color: var(--muted);
+                font-size: 14px;
+                line-height: 1.8;
+                margin: 0 0 32px;
+            }
+
+            .divider {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                margin: 25px 0;
+                color: var(--muted);
+                font-size: 11px;
+            }
+
+            .divider::before,
+            .divider::after {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: var(--border);
+            }
+
+            .google-btn {
+                min-height: 54px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                width: 100%;
+                padding: 14px 20px;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                background: var(--surface);
+                color: var(--text);
+                text-decoration: none;
+                font-size: 14px;
+                font-weight: 700;
+                transition:
+                    transform 0.2s,
+                    border-color 0.2s,
+                    background 0.2s;
+            }
+
+            .google-btn:hover {
+                transform: translateY(-2px);
+                border-color: var(--accent);
+            }
+
+            .google-btn:focus-visible,
+            .theme-toggle:focus-visible {
+                outline: 3px solid var(--accent);
+                outline-offset: 4px;
+            }
+
+            .google-icon {
+                width: 20px;
+                height: 20px;
+                flex-shrink: 0;
+            }
+
+            .security-note {
+                margin-top: 20px;
+                display: flex;
+                gap: 10px;
+                align-items: flex-start;
+                color: var(--muted);
+                font-size: 12px;
+                line-height: 1.7;
+            }
+
+            .security-note span:first-child {
+                font-size: 17px;
+            }
+
+            .benefits {
+                display: grid;
+                gap: 17px;
+                margin-top: 35px;
+                padding-top: 28px;
+                border-top: 1px solid var(--border);
+            }
+
+            .benefit {
+                display: flex;
+                gap: 13px;
+                align-items: center;
+                font-size: 13px;
+                color: var(--muted);
+            }
+
+            .benefit-icon {
+                display: grid;
+                place-items: center;
+                flex-shrink: 0;
+                width: 38px;
+                height: 38px;
+                border-radius: 10px;
+                background: var(--input);
+                color: var(--accent);
+                font-size: 17px;
+            }
+
+            .benefit strong {
+                display: block;
+                color: var(--text);
+                font-size: 13px;
+                margin-bottom: 3px;
+            }
+
+            .error {
+                border: 1px solid #e5a3a3;
+                background: #fff0f0;
+                color: #8d2222;
+                padding: 13px;
+                border-radius: 9px;
+                font-size: 13px;
+                line-height: 1.6;
+                margin-bottom: 22px;
+            }
+
+            html[data-theme="dark"] .error {
+                background: #3b2222;
+                color: #ffcaca;
+                border-color: #774242;
+            }
+
+            .error[hidden] {
+                display: none;
+            }
+
+            .copyright {
+                color: var(--muted);
+                font-size: 11px;
+                margin-top: 36px;
+                line-height: 1.8;
+            }
+
+            @media (max-width: 850px) {
+                .page {
+                    grid-template-columns: 1fr;
+                    padding: 12px;
+                }
+
+                .hero {
+                    min-height: 380px;
+                    padding: 30px;
+                }
+
+                .hero-content h1 {
+                    font-size: 43px;
+                }
+
+                .panel {
+                    padding: 76px 22px 35px;
+                }
+
+                .theme-toggle {
+                    top: 15px;
+                    right: 10px;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .hero {
+                    min-height: 330px;
+                    border-radius: 16px;
+                    padding: 23px;
+                }
+
+                .hero-content h1 {
+                    font-size: 37px;
+                }
+
+                .hero-content p {
+                    font-size: 13px;
+                }
+
+                .hero-footer {
+                    font-size: 10px;
+                }
+
+                .panel {
+                    padding-inline: 12px;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                *,
+                *::before,
+                *::after {
+                    scroll-behavior: auto !important;
+                    transition-duration: 0.01ms !important;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <main class="page">
+            <section class="hero" aria-label="Welcome to SuiteDreams">
+                <div class="brand">
+                    <span class="brand-mark" aria-hidden="true">S</span>
+                    <span>SuiteDreams</span>
+                </div>
+
+                <div class="hero-content">
+                    <div class="eyebrow">Your stay, thoughtfully designed</div>
+                    <h1>A beautiful stay begins with a dream.</h1>
+                    <p>
+                        Discover comfort, thoughtful hospitality, and a more
+                        effortless way to reserve your next stay. Your room is
+                        waiting.
+                    </p>
+                </div>
+
+                <div class="hero-footer">
+                    <span>SuiteDreams Hotel Reservation</span>
+                    <span>Comfort · Care · Convenience</span>
+                </div>
+            </section>
+
+            <section class="panel" aria-labelledby="welcome-title">
+                <button
+                    class="theme-toggle"
+                    type="button"
+                    id="themeToggle"
+                    aria-label="Switch to dark mode"
+                >
+                    <span id="themeIcon" aria-hidden="true">☾</span>
+                    <span id="themeLabel">Dark mode</span>
+                </button>
+
+                <div class="login-card">
+                    <div class="welcome-label">Welcome to SuiteDreams</div>
+                    <h2 id="welcome-title">Your next stay starts here.</h2>
+                    <p class="description">
+                        Sign in securely to explore rooms, manage reservations,
+                        and keep your booking details in one place.
+                    </p>
+
+                    <div id="loginError" class="error" role="alert" hidden>
+                        Google sign-in could not be completed. Please try again.
+                    </div>
+
+                    <a class="google-btn" href="/auth/google">
+                        <svg
+                            class="google-icon"
+                            viewBox="0 0 48 48"
+                            aria-hidden="true"
+                        >
+                            <path
+                                fill="#EA4335"
+                                d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"
+                            />
+                            <path
+                                fill="#4285F4"
+                                d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"
+                            />
+                            <path
+                                fill="#FBBC05"
+                                d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"
+                            />
+                            <path
+                                fill="#34A853"
+                                d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"
+                            />
+                        </svg>
+                        Continue with Google
+                    </a>
+
+                    <div class="security-note">
+                        <span aria-hidden="true">♧</span>
+                        <span>
+                            Secure sign-in. Your account is authenticated by
+                            Google. SuiteDreams does not ask for your Google
+                            password.
+                        </span>
+                    </div>
+
+                    <div class="benefits">
+                        <div class="benefit">
+                            <div class="benefit-icon" aria-hidden="true">⌂</div>
+                            <div>
+                                <strong>Find your perfect room</strong>
+                                Browse room options and choose your preferred
+                                stay.
+                            </div>
+                        </div>
+
+                        <div class="benefit">
+                            <div class="benefit-icon" aria-hidden="true">▦</div>
+                            <div>
+                                <strong>Manage your reservations</strong>
+                                Review your booking details and travel dates.
+                            </div>
+                        </div>
+
+                        <div class="benefit">
+                            <div class="benefit-icon" aria-hidden="true">♡</div>
+                            <div>
+                                <strong>A more effortless experience</strong>
+                                Keep your reservation information together.
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="copyright">
+                        By continuing, you agree to use SuiteDreams in
+                        accordance with your hotel's terms and privacy policy.
+                        <br />
+                        © <span id="year"></span> SuiteDreams Hotel Reservation
+                        System.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <script>
+            const root = document.documentElement;
+            const themeToggle = document.getElementById("themeToggle");
+            const themeIcon = document.getElementById("themeIcon");
+            const themeLabel = document.getElementById("themeLabel");
+            const themeColor = document.querySelector(
+                'meta[name="theme-color"]',
+            );
+
+            function applyTheme(theme) {
+                const isDark = theme === "dark";
+
+                root.dataset.theme = isDark ? "dark" : "light";
+                themeIcon.textContent = isDark ? "☀" : "☾";
+                themeLabel.textContent = isDark ? "Light mode" : "Dark mode";
+
+                themeToggle.setAttribute(
+                    "aria-label",
+                    isDark ? "Switch to light mode" : "Switch to dark mode",
+                );
+
+                themeColor.setAttribute(
+                    "content",
+                    isDark ? "#111713" : "#f7f5ef",
+                );
+            }
+
+            let savedTheme = "light";
+
+            try {
+                savedTheme =
+                    localStorage.getItem("suitedreams-theme") || "light";
+            } catch (error) {
+                // The theme still works if browser storage is unavailable.
+            }
+
+            applyTheme(savedTheme);
+
+            themeToggle.addEventListener("click", () => {
+                const nextTheme =
+                    root.dataset.theme === "dark" ? "light" : "dark";
+
+                applyTheme(nextTheme);
+
+                try {
+                    localStorage.setItem("suitedreams-theme", nextTheme);
+                } catch (error) {
+                    // Theme changes remain active for the current page.
+                }
+            });
+
+            document.getElementById("year").textContent =
+                new Date().getFullYear();
+
+            const params = new URLSearchParams(window.location.search);
+
+            if (params.has("error")) {
+                document.getElementById("loginError").hidden = false;
+            }
+        </script>
+    </body>
+</html>

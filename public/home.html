@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#f7fafa" />
+        <title>SuiteDreams | Your private escape</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/style.css" />
+
+        <style>
+            /* Dark mode theme variables */
+            :root {
+                color-scheme: light;
+                --theme-page: #f7fafa;
+                --theme-surface: #ffffff;
+                --theme-surface-alt: #e6efef;
+                --theme-text: #14262d;
+                --theme-muted: #5b6f76;
+                --theme-border: #d3e0e1;
+                --theme-nav: #ffffff;
+                --theme-input: #ffffff;
+                --theme-shadow: rgba(16, 36, 44, 0.08);
+            }
+
+            html[data-theme="dark"] {
+                color-scheme: dark;
+                --theme-page: #0d1715;
+                --theme-surface: #17221e;
+                --theme-surface-alt: #1c2c26;
+                --theme-text: #edf5f0;
+                --theme-muted: #a8bdb3;
+                --theme-border: #14262d;
+                --theme-nav: #111d18;
+                --theme-input: #1c2c26;
+                --theme-shadow: rgba(0, 0, 0, 0.24);
+            }
+
+            html {
+                background: var(--theme-page);
+                transition: background-color 0.25s ease;
+            }
+
+            body.hotel-page {
+                background-color: var(--theme-page);
+                color: var(--theme-text);
+                transition:
+                    background-color 0.25s ease,
+                    color 0.25s ease;
+            }
+
+            /* Navigation and footer */
+            html[data-theme="dark"] .hotel-nav,
+            html[data-theme="dark"] .hotel-footer {
+                background-color: var(--theme-nav);
+                color: var(--theme-text);
+                border-color: var(--theme-border);
+            }
+
+            html[data-theme="dark"] .hotel-nav a,
+            html[data-theme="dark"] .hotel-footer a {
+                color: var(--theme-text);
+            }
+
+            /* Content sections */
+            html[data-theme="dark"] .hotel-main,
+            html[data-theme="dark"] .booking-section,
+            html[data-theme="dark"] .reservations-section {
+                background-color: var(--theme-page);
+                color: var(--theme-text);
+            }
+
+            html[data-theme="dark"] .welcome-strip,
+            html[data-theme="dark"] .room-card,
+            html[data-theme="dark"] .booking-card,
+            html[data-theme="dark"] .reservation-card,
+            html[data-theme="dark"] .reservation-item,
+            html[data-theme="dark"] .booking-result,
+            html[data-theme="dark"] .empty-state {
+                background-color: var(--theme-surface);
+                color: var(--theme-text);
+                border-color: var(--theme-border);
+                box-shadow: 0 8px 24px var(--theme-shadow);
+            }
+
+            /* Headings and text */
+            html[data-theme="dark"] .hotel-page h1,
+            html[data-theme="dark"] .hotel-page h2,
+            html[data-theme="dark"] .hotel-page h3,
+            html[data-theme="dark"] .hotel-page p,
+            html[data-theme="dark"] .hotel-page label,
+            html[data-theme="dark"] .hotel-page strong {
+                color: var(--theme-text);
+            }
+
+            html[data-theme="dark"] .hotel-page .eyebrow,
+            html[data-theme="dark"] .hotel-page small,
+            html[data-theme="dark"] .hotel-page .form-intro,
+            html[data-theme="dark"] .hotel-page .secure-note,
+            html[data-theme="dark"] .hotel-page .room-info p {
+                color: var(--theme-muted);
+            }
+
+            /* Reservation form */
+            html[data-theme="dark"] .booking-card select,
+            html[data-theme="dark"] .booking-card input,
+            html[data-theme="dark"] .booking-card textarea {
+                background-color: var(--theme-input);
+                color: var(--theme-text);
+                border-color: var(--theme-border);
+            }
+
+            html[data-theme="dark"] .booking-card option {
+                background-color: var(--theme-surface);
+                color: var(--theme-text);
+            }
+
+            html[data-theme="dark"] .estimate {
+                border-color: var(--theme-border);
+                color: var(--theme-text);
+            }
+
+            /* Room cards and booking controls */
+            html[data-theme="dark"] .room-card,
+            html[data-theme="dark"] .room-info,
+            html[data-theme="dark"] .booking-card {
+                border-color: var(--theme-border);
+            }
+
+            html[data-theme="dark"] .choose-room,
+            html[data-theme="dark"] .reserve-btn {
+                border-color: #70b99a;
+            }
+
+            /* Toggle button */
+            .theme-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 7px;
+                min-height: 42px;
+                padding: 8px 13px;
+                border: 1px solid var(--theme-border);
+                border-radius: 999px;
+                background: var(--theme-surface);
+                color: var(--theme-text);
+                font-family: "DM Sans", sans-serif;
+                font-size: 0.85rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition:
+                    background-color 0.2s,
+                    color 0.2s,
+                    border-color 0.2s;
+            }
+
+            .theme-toggle:hover {
+                border-color: #b98a3e;
+            }
+
+            .theme-toggle:focus-visible {
+                outline: 3px solid #b98a3e;
+                outline-offset: 3px;
+            }
+
+            .theme-toggle-icon {
+                font-size: 1.1rem;
+            }
+
+            /* Ensure smooth theme changes */
+            .hotel-nav,
+            .hotel-footer,
+            .welcome-strip,
+            .room-card,
+            .room-info,
+            .booking-card,
+            .booking-result,
+            .empty-state {
+                transition:
+                    background-color 0.25s ease,
+                    color 0.25s ease,
+                    border-color 0.25s ease;
+            }
+
+            @media (max-width: 700px) {
+                .theme-toggle {
+                    padding: 8px 10px;
+                    font-size: 0.8rem;
+                }
+            }
+        </style>
+
+        <script>
+            // Apply the saved theme before the page displays.
+            (() => {
+                try {
+                    const savedTheme =
+                        localStorage.getItem("suitedreams-theme");
+                    document.documentElement.dataset.theme =
+                        savedTheme === "dark" ? "dark" : "light";
+                } catch (error) {
+                    document.documentElement.dataset.theme = "light";
+                }
+            })();
+        </script>
+    </head>
+
+    <body class="hotel-page">
+        <header class="hotel-nav">
+            <a class="hotel-brand" href="/home" aria-label="SuiteDreams home">
+                <span class="brand-mark">S</span>
+                <span>
+                    Suite<span>Dreams</span>
+                    <small>YOUR PRIVATE ESCAPE</small>
+                </span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#stay">Your stay</a>
+                <a href="#reservations">My reservations</a>
+            </nav>
+
+            <div class="nav-user">
+                <span id="nav-name">Welcome</span>
+
+                <!-- Dark mode toggle -->
+                <button
+                    class="theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Switch to dark mode"
+                    aria-pressed="false"
+                >
+                    <span
+                        class="theme-toggle-icon"
+                        id="themeIcon"
+                        aria-hidden="true"
+                        >☾</span
+                    >
+                    <span id="themeLabel">Dark mode</span>
+                </button>
+
+                <form action="/logout" method="POST">
+                    <button class="btn btn-outline" type="submit">
+                        Sign out
+                    </button>
+                </form>
+            </div>
+        </header>
+
+        <main class="hotel-main">
+            <section class="hotel-hero">
+                <div class="hero-copy">
+                    <span class="eyebrow">
+                        <i></i> THOUGHTFULLY HOSTED. BEAUTIFULLY RESTED.
+                    </span>
+
+                    <h1>Make room for<br /><em>something wonderful.</em></h1>
+
+                    <p>
+                        A considered stay, warm hospitality, and a little more
+                        time for what matters.
+                    </p>
+
+                    <a class="hero-cta" href="#stay">
+                        Find your stay <span>↘</span>
+                    </a>
+                </div>
+
+                <div
+                    class="hero-art"
+                    role="img"
+                    aria-label="Elegant hotel suite with warm natural materials"
+                >
+                    <div class="art-caption">
+                        <span>01 / THE SUITEDREAMS EXPERIENCE</span>
+                        <b>Rest easy. Stay awhile.</b>
+                    </div>
+                </div>
+            </section>
+
+            <section class="welcome-strip">
+                <div class="guest-avatar" id="guest-avatar">S</div>
+
+                <div>
+                    <span class="eyebrow">YOUR GUEST ACCOUNT</span>
+                    <h2 id="welcome-title">Welcome back</h2>
+                    <p id="guest-email">Preparing your stay...</p>
+                </div>
+
+                <div class="member-note">
+                    <span>✦</span> Your next escape starts here.
+                </div>
+            </section>
+
+            <section id="stay" class="booking-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">A PLACE TO CALL YOURS</span>
+                        <h2>Find your kind of comfort.</h2>
+                    </div>
+
+                    <p>
+                        Choose a room, pick your dates, and leave the details to
+                        us.
+                    </p>
+                </div>
+
+                <div class="booking-layout">
+                    <div class="room-list">
+                        <article class="room-card">
+                            <div class="room-photo room-standard">
+                                <span>THE ESSENTIALS</span>
+                            </div>
+
+                            <div class="room-info">
+                                <div>
+                                    <h3>Standard Room</h3>
+                                    <p>Queen bed · City view · 2 guests</p>
+                                </div>
+
+                                <div class="room-rate">
+                                    <strong>₱2,500</strong>
+                                    <small>/ night</small>
+                                </div>
+
+                                <button
+                                    class="choose-room"
+                                    data-room="standard"
+                                >
+                                    Choose room <span>↗</span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <article class="room-card">
+                            <div class="room-photo room-deluxe">
+                                <span>A LITTLE MORE ROOM</span>
+                            </div>
+
+                            <div class="room-info">
+                                <div>
+                                    <h3>Deluxe Room</h3>
+                                    <p>King bed · Private balcony · 3 guests</p>
+                                </div>
+
+                                <div class="room-rate">
+                                    <strong>₱3,800</strong>
+                                    <small>/ night</small>
+                                </div>
+
+                                <button class="choose-room" data-room="deluxe">
+                                    Choose room <span>↗</span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <article class="room-card">
+                            <div class="room-photo room-family">
+                                <span>SPACE TOGETHER</span>
+                            </div>
+
+                            <div class="room-info">
+                                <div>
+                                    <h3>Family Suite</h3>
+                                    <p>Two bedrooms · Living area · 5 guests</p>
+                                </div>
+
+                                <div class="room-rate">
+                                    <strong>₱6,200</strong>
+                                    <small>/ night</small>
+                                </div>
+
+                                <button class="choose-room" data-room="family">
+                                    Choose room <span>↗</span>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <aside class="booking-card">
+                        <span class="eyebrow">RESERVATION DETAILS</span>
+                        <h3>Plan your stay</h3>
+
+                        <p class="form-intro">
+                            Your dates, your pace. We’ll take care of the rest.
+                        </p>
+
+                        <form id="booking-form">
+                            <label for="roomType">Room type</label>
+                            <select id="roomType" name="roomType" required>
+                                <option value="standard">
+                                    Standard Room — ₱2,500/night
+                                </option>
+                                <option value="deluxe">
+                                    Deluxe Room — ₱3,800/night
+                                </option>
+                                <option value="family">
+                                    Family Suite — ₱6,200/night
+                                </option>
+                            </select>
+
+                            <div class="date-grid">
+                                <div>
+                                    <label for="checkIn">Check-in</label>
+                                    <input
+                                        id="checkIn"
+                                        name="checkIn"
+                                        type="date"
+                                        required
+                                    />
+                                </div>
+
+                                <div>
+                                    <label for="checkOut">Check-out</label>
+                                    <input
+                                        id="checkOut"
+                                        name="checkOut"
+                                        type="date"
+                                        required
+                                    />
+                                </div>
+                            </div>
+
+                            <label for="guests">Guests</label>
+                            <select id="guests" name="guests">
+                                <option value="1">1 guest</option>
+                                <option value="2" selected>2 guests</option>
+                                <option value="3">3 guests</option>
+                                <option value="4">4 guests</option>
+                                <option value="5">5 guests</option>
+                            </select>
+
+                            <div class="estimate">
+                                <span id="estimate-label">
+                                    Select dates to see your total
+                                </span>
+                                <strong id="estimate-total">—</strong>
+                            </div>
+
+                            <button
+                                class="reserve-btn"
+                                id="reserve-btn"
+                                type="submit"
+                            >
+                                Request reservation <span>→</span>
+                            </button>
+
+                            <p class="secure-note">
+                                ♧ Your details are protected. Reservation
+                                confirmation is shown after saving.
+                            </p>
+                        </form>
+
+                        <div
+                            id="booking-result"
+                            class="booking-result"
+                            role="status"
+                            aria-live="polite"
+                            hidden
+                        ></div>
+                    </aside>
+                </div>
+            </section>
+
+            <section id="reservations" class="reservations-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow"
+                            >YOUR JOURNEY, ALL IN ONE PLACE</span
+                        >
+                        <h2>My reservations</h2>
+                    </div>
+
+                    <p>Every detail of your upcoming stay, together.</p>
+                </div>
+
+                <div id="reservation-list" class="reservation-list">
+                    <div class="empty-state">Loading your reservations…</div>
+                </div>
+            </section>
+
+            <footer class="hotel-footer">
+                <a class="hotel-brand" href="/home">
+                    <span class="brand-mark">S</span>
+                    <span>
+                        Suite<span>Dreams</span>
+                        <small>YOUR PRIVATE ESCAPE</small>
+                    </span>
+                </a>
+
+                <p>Considered comfort. Memorable stays.</p>
+                <span>© SuiteDreams Hotel Reservation</span>
+            </footer>
+        </main>
+
+        <script>
+            // Dark mode toggle. Shares the same saved preference as the login page.
+            (() => {
+                const root = document.documentElement;
+                const toggle = document.getElementById("themeToggle");
+                const icon = document.getElementById("themeIcon");
+                const label = document.getElementById("themeLabel");
+                const themeColor = document.querySelector(
+                    'meta[name="theme-color"]',
+                );
+
+                function applyTheme(theme) {
+                    const isDark = theme === "dark";
+
+                    root.dataset.theme = isDark ? "dark" : "light";
+
+                    if (icon) {
+                        icon.textContent = isDark ? "☀" : "☾";
+                    }
+
+                    if (label) {
+                        label.textContent = isDark ? "Light mode" : "Dark mode";
+                    }
+
+                    if (toggle) {
+                        toggle.setAttribute("aria-pressed", String(isDark));
+                        toggle.setAttribute(
+                            "aria-label",
+                            isDark
+                                ? "Switch to light mode"
+                                : "Switch to dark mode",
+                        );
+                    }
+
+                    if (themeColor) {
+                        themeColor.content = isDark ? "#0d1715" : "#f7fafa";
+                    }
+                }
+
+                let savedTheme = "light";
+
+                try {
+                    savedTheme =
+                        localStorage.getItem("suitedreams-theme") || "light";
+                } catch (error) {
+                    // Continue using the light theme if storage is unavailable.
+                }
+
+                applyTheme(savedTheme);
+
+                toggle?.addEventListener("click", () => {
+                    const currentTheme = root.dataset.theme || "light";
+                    const nextTheme =
+                        currentTheme === "dark" ? "light" : "dark";
+
+                    applyTheme(nextTheme);
+
+                    try {
+                        localStorage.setItem("suitedreams-theme", nextTheme);
+                    } catch (error) {
+                        // The theme still changes for this page view.
+                    }
+                });
+            })();
+        </script>
+
+        <!-- Keep your original reservation and account functionality. -->
+        <script src="/app.js"></script>
+    </body>
+</html>
